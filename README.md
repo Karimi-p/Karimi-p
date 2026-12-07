@@ -1,6 +1,6 @@
 # Karimi Waithaka
 
-Network and systems engineer in Kenya. I keep networks running, and I build the software that runs on top of them.
+Network and systems engineer. I keep networks running, and I build the software that runs on top of them.
 
 Two years in the field and on the NOC desk of an ISP with more than 1,000 subscribers (MikroTik, Splynx, FTTH, VLANs). Now I build and run business systems: monitoring, CRMs, finance and the automation around them.
 

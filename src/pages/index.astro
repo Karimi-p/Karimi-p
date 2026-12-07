@@ -1,164 +1,186 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { me, work, experience, skills } from '../data/profile';
-import desk from '../assets/photos/founder-at-desk.jpg';
+import { me, work, experience } from '../data/profile';
+import headshot from '../assets/photos/headshot.jpg';
 ---
 <Base
+  bare
   title={`${me.name}, ${me.role.toLowerCase()}`}
-  description="Network and systems engineer in Kenya. Two years running ISP networks for 1,000+ subscribers with MikroTik and Splynx, and the software I build on top: CRMs, monitoring and automation."
+  description="Network and systems engineer. Two years running ISP networks for 1,000+ subscribers with MikroTik and Splynx, and the software I build on top: monitoring, CRMs, finance and automation."
 >
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <h1 id="hero-title">{me.line}</h1>
-      <p class="lede">
-        I'm {me.name}, a {me.role.toLowerCase()} in Kenya. I spent two years in the field and on the NOC desk of an ISP with
-        more than 1,000 subscribers. Now I build and run the systems businesses depend on: monitoring, CRMs, finance and the
-        automation around them.
-      </p>
-      <p class="open">Open to full-time roles in network, systems or software engineering.</p>
-      <div class="btn-row">
-        <a class="btn" href={`mailto:${me.email}?subject=Role%20for%20Karimi%20Waithaka`}>Email me</a>
-        <a class="btn btn--line" href={me.whatsapp} rel="noopener">WhatsApp</a>
-        <a class="btn btn--line" href={me.github} rel="noopener">GitHub</a>
+  <div class="page">
+    <header class="side">
+      <div class="side-in">
+        <Image class="face" src={headshot} alt={me.name} width={176} height={176} densities={[1, 2]} loading="eager" fetchpriority="high" />
+        <h1><a href="/">{me.name}</a></h1>
+        <p class="role">{me.role}</p>
+        <p class="line">{me.line}</p>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Open to full-time roles</p>
+
+        <nav class="toc" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#work">Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <ul class="links" aria-label="Elsewhere">
+          <li><a href={me.github} rel="noopener">GitHub</a></li>
+          <li><a href={me.linkedin} rel="noopener">LinkedIn</a></li>
+          <li><a href={`mailto:${me.email}`}>Email</a></li>
+          <li><a href={me.whatsapp} rel="noopener">WhatsApp</a></li>
+        </ul>
       </div>
-    </div>
-    <figure class="hero-photo">
-      <Image src={desk} alt={`${me.name} at his desk, working on a laptop`} widths={[360, 560, 760]} sizes="(min-width: 60em) 24rem, 90vw" loading="eager" fetchpriority="high" />
-    </figure>
-    <dl class="spec">
-      <div><dt>Role</dt><dd>{me.role}</dd></div>
-      <div><dt>Networks</dt><dd>MikroTik, PPPoE, VLANs, FTTH, Splynx</dd></div>
-      <div><dt>Software</dt><dd>TypeScript, Python, PostgreSQL</dd></div>
-      <div><dt>Based in</dt><dd>{me.location}</dd></div>
-      <div><dt>Languages</dt><dd>English, Kiswahili</dd></div>
-    </dl>
-  </section>
+    </header>
 
-  <section id="work" class="row wrap" aria-labelledby="work-h">
-    <h2 id="work-h">Selected work</h2>
-    <ol class="work">
-      {work.map((w) => (
-        <li class="case">
-          {w.shots[0] && (
-            <a class="case-img" href={`/work/${w.slug}/`} tabindex="-1" aria-hidden="true">
-              <Image src={w.shots[0].image} alt="" widths={[480, 760, 1100]} sizes="(min-width: 60em) 26rem, 90vw" />
-            </a>
-          )}
-          <div class="case-text">
-            <p class="meta mono">{w.kind}, {w.period}. {w.status}.</p>
-            <h3><a href={`/work/${w.slug}/`}>{w.name}</a></h3>
-            <p>{w.summary}</p>
-            <ul class="tags" aria-label="Technology">{w.stack.slice(0, 5).map((s) => <li>{s}</li>)}</ul>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
+    <main id="main" class="content">
+      <section id="about" aria-label="About">
+        <h2 class="sec-h">About</h2>
+        <p>
+          I started in the field at an ISP in Nanyuki: surveying sites, installing MikroTik and Ubiquiti wireless, and setting up
+          remote access and CCTV for businesses. By 2025 I was on the NOC desk keeping service up for more than 1,000
+          subscribers on MikroTik and Splynx, testing fibre during FTTH rollouts, and fixing the onboarding steps that kept
+          breaking.
+        </p>
+        <p>
+          That's where I started writing software. The scripts and runbooks grew into real products: <a href="/work/micro-noc/">Micro-NOC</a>,
+          a monitor for small ISPs; <a href="/work/dukaflow/">DukaFlow</a>, a till for Kenyan shops; and a complete{' '}
+          <a href="/work/youngstar/">CRM, finance and lead system</a> for a heavy-lifting contractor that runs on it every day.
+        </p>
+        <p>
+          I'm looking for a full-time role where networks and software meet: network or NOC engineering, systems, or a
+          product team that needs someone who understands what happens below the application.
+        </p>
+      </section>
 
-  <section id="experience" class="row wrap" aria-labelledby="exp-h">
-    <h2 id="exp-h">Experience</h2>
-    <div class="exp">
-      {experience.map((e) => (
-        <article class="job">
-          <h3>{e.org} <span class="muted where">{e.where}</span></h3>
-          <ul class="roles">
-            {e.roles.map((r) => <li><span>{r.title}</span><span class="mono muted">{r.period}</span></li>)}
-          </ul>
-          <ul class="points">{e.points.map((p) => <li>{p}</li>)}</ul>
-        </article>
-      ))}
-    </div>
-  </section>
+      <section id="experience" aria-label="Experience">
+        <h2 class="sec-h">Experience</h2>
+        <ol class="xp">
+          {experience.map((e) => (
+            <li class="xp-item">
+              <p class="when mono">{e.roles.length > 1 ? `${e.roles[e.roles.length - 1].period.split(' – ')[0]} – ${e.roles[0].period.split(' – ')[1]}` : e.roles[0].period}</p>
+              <div>
+                <h3>{e.roles[0].title} <span class="at">· {e.org}</span></h3>
+                {e.roles.length > 1 && (
+                  <ul class="earlier">{e.roles.slice(1).map((r) => <li>{r.title} <span class="mono">{r.period}</span></li>)}</ul>
+                )}
+                <ul class="points">{e.points.map((p) => <li>{p}</li>)}</ul>
+                {e.tags.length > 0 && <ul class="tags" aria-label="Tools">{e.tags.map((t) => <li>{t}</li>)}</ul>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-  <section id="skills" class="row wrap" aria-labelledby="skills-h">
-    <h2 id="skills-h">Skills, by layer</h2>
-    <div>
-      <p class="muted layer-note">From the cable up. Each layer is something I've run in production or shipped to a client.</p>
-      <div class="layers">
-        {skills.map((s) => (
-          <div class="layer">
-            <h3>{s.layer}</h3>
-            <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
+      <section id="work" aria-label="Selected work">
+        <h2 class="sec-h">Selected work</h2>
+        <ol class="projects">
+          {work.map((w) => (
+            <li class="proj">
+              <div class="proj-img">
+                {w.shots[0] ? (
+                  <Image src={w.shots[0].image} alt="" widths={[240, 480]} sizes="12rem" />
+                ) : (
+                  <div class="proj-blank" aria-hidden="true"><span class="mono">MikroTik · Splynx · FTTH</span></div>
+                )}
+              </div>
+              <div class="proj-text">
+                <h3><a class="stretch" href={`/work/${w.slug}/`}>{w.name}</a></h3>
+                <p class="proj-meta mono">{w.status}</p>
+                <p>{w.summary}</p>
+                <ul class="tags" aria-label="Technology">{w.stack.slice(0, 4).map((s) => <li>{s}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-  <section class="row wrap" aria-labelledby="how-h">
-    <h2 id="how-h">How I work</h2>
-    <div class="how">
-      <div><h3>Find the layer that's failing</h3><p>An outage can be a fibre splice, a radio link, a VLAN or a bad query. I trace it from the signal up instead of guessing.</p></div>
-      <div><h3>Write it down, then automate it</h3><p>The second time I do something by hand, it gets a runbook. The third time, it gets a script or a workflow.</p></div>
-      <div><h3>Leave a person in charge</h3><p>Automation drafts and checks; a person approves anything that reaches a customer or moves money.</p></div>
-    </div>
-  </section>
+      <section id="contact" aria-label="Contact">
+        <h2 class="sec-h">Contact</h2>
+        <p class="big">Hiring for a network, NOC, systems or software role? I usually reply the same day.</p>
+        <p class="mail"><a href={`mailto:${me.email}?subject=Role%20for%20Karimi%20Waithaka`}>{me.email}</a></p>
+        <p class="muted">Or call or WhatsApp <a href={`tel:${me.phoneE164}`}>{me.phone}</a>.</p>
+      </section>
 
-  <section id="contact" class="row wrap" aria-labelledby="contact-h">
-    <h2 id="contact-h">Contact</h2>
-    <div class="contact">
-      <p class="contact-lede">Hiring for a network, NOC, systems or software role? I usually reply the same day.</p>
-      <dl class="spec spec--contact">
-        <div><dt>Email</dt><dd><a href={`mailto:${me.email}`}>{me.email}</a></dd></div>
-        <div><dt>Phone</dt><dd><a href={`tel:${me.phoneE164}`}>{me.phone}</a></dd></div>
-        <div><dt>WhatsApp</dt><dd><a href={me.whatsapp} rel="noopener">{me.phone}</a></dd></div>
-        <div><dt>LinkedIn</dt><dd><a href={me.linkedin} rel="noopener">karimi-waithaka</a></dd></div>
-        <div><dt>GitHub</dt><dd><a href={me.github} rel="noopener">Karimi-p</a></dd></div>
-      </dl>
-    </div>
-  </section>
+      <footer class="colophon">
+        <p>Built with Astro and set in IBM Plex. No cookies, no trackers. Source on <a href="https://github.com/Karimi-p/Karimi-p" rel="noopener">GitHub</a>.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="/nav.js" defer is:inline></script>
 </Base>
 
 <style>
-  .hero {
-    display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem 3.5rem; align-items: start;
-    padding-block: clamp(2.5rem, 1.5rem + 5vw, 5.5rem) clamp(3rem, 2rem + 4vw, 5rem);
+  .page {
+    width: min(100% - 2 * var(--gutter), 76rem);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(17rem, 0.85fr) 1.15fr;
+    gap: 4rem;
   }
-  .hero-copy { display: grid; gap: 1.25rem; justify-items: start; }
-  .hero h1 { max-width: 18ch; }
-  .lede { font-size: 1.15rem; max-width: 38em; color: var(--graphite); }
-  .open { font-weight: 550; }
-  .hero-photo { margin: 0; grid-row: span 2; }
-  .hero-photo img { border-radius: 6px; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
-  .spec { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); max-width: 36rem; }
-  .spec div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
-  .spec dt { font-family: var(--mono); font-size: 0.82rem; color: var(--graphite); padding-top: 0.15rem; }
-  .spec dd { margin: 0; }
-  @media (max-width: 60em) {
-    .hero { grid-template-columns: 1fr; }
-    .hero-photo { grid-row: auto; max-width: 20rem; }
+  .side-in { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; padding-block: 5.5rem 3rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .face { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; margin-bottom: 0.9rem; border: 1px solid var(--rule); }
+  h1 { font-size: clamp(2rem, 1.4rem + 2vw, 2.9rem); line-height: 1.05; letter-spacing: -0.03em; }
+  h1 a { color: var(--ink); text-decoration: none; }
+  .role { font-size: 1.15rem; font-weight: 550; }
+  .line { color: var(--graphite); max-width: 21rem; }
+  .status { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; margin-top: 0.4rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #2f7d4f; box-shadow: 0 0 0 3px rgb(47 125 79 / 0.18); }
+
+  .toc { display: grid; gap: 0.25rem; margin-top: 2.75rem; justify-items: start; }
+  .toc a { display: inline-flex; align-items: center; gap: 0.9rem; padding: 0.35rem 0; color: var(--graphite); text-decoration: none; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; }
+  .toc a::before { content: ""; width: 2rem; height: 1px; background: currentColor; transition: width 0.2s ease; }
+  .toc a:hover, .toc a[aria-current="true"] { color: var(--ink); }
+  .toc a:hover::before, .toc a[aria-current="true"]::before { width: 4rem; height: 2px; }
+  .links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: auto; padding-top: 2.5rem; font-size: 0.95rem; }
+
+  .content { padding-block: 5.5rem 3rem; display: grid; gap: 6rem; min-width: 0; }
+  .sec-h { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; color: var(--ink); margin-bottom: 1.5rem; }
+  #about p { color: var(--graphite); max-width: 36rem; }
+  #about p + p { margin-top: 1rem; }
+  #about a { color: var(--ink); font-weight: 550; }
+
+  .xp { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.75rem; }
+  .xp-item { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.25rem; }
+  .when { color: var(--graphite); font-size: 0.78rem; padding-top: 0.25rem; }
+  .xp-item h3 { font-size: 1.05rem; line-height: 1.35; }
+  .at { font-weight: 450; color: var(--graphite); }
+  .earlier { list-style: none; margin-top: 0.35rem; display: grid; gap: 0.1rem; color: var(--graphite); font-size: 0.92rem; }
+  .earlier .mono { font-size: 0.75rem; margin-left: 0.4rem; }
+  .points { margin-top: 0.75rem; padding-left: 1rem; display: grid; gap: 0.3rem; color: var(--graphite); font-size: 0.97rem; }
+  .xp .tags { margin-top: 0.9rem; }
+
+  .projects { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
+  .proj { position: relative; display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; padding: 1.1rem; margin-inline: -1.1rem; border-radius: 8px; transition: background 0.2s ease; }
+  .proj:hover { background: var(--panel); box-shadow: 0 1px 0 var(--rule), 0 0 0 1px var(--rule); }
+  .proj-img img, .proj-blank { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 4px; border: 1px solid var(--rule); background: #fff; }
+  .proj-blank { display: grid; place-items: center; background: var(--ink); color: #c9ccd2; font-size: 0.7rem; text-align: center; padding: 0.5rem; }
+  .proj-text { display: grid; gap: 0.4rem; align-content: start; }
+  .proj-text h3 { font-size: 1.05rem; }
+  .proj-text h3 a { color: var(--ink); text-decoration: none; }
+  .stretch::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+  .proj:hover h3 a, .stretch:focus-visible { color: var(--blue); }
+  .proj-meta { color: var(--graphite); font-size: 0.75rem; }
+  .proj-text > p:not(.proj-meta) { color: var(--graphite); font-size: 0.97rem; }
+
+  .big { font-size: 1.3rem; max-width: 30rem; line-height: 1.45; }
+  .mail { margin-top: 1.25rem; font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem); font-weight: 600; }
+  .mail + p { margin-top: 0.5rem; }
+  .colophon { font-size: 0.85rem; color: var(--graphite); max-width: 30rem; }
+
+  @media (max-width: 64em) {
+    .page { grid-template-columns: 1fr; gap: 0; }
+    .side-in { position: static; min-height: 0; padding-block: 3.5rem 1rem; }
+    .toc { display: none; }
+    .links { margin-top: 1.25rem; padding-top: 0; }
+    .content { padding-top: 2.5rem; gap: 4rem; }
+    .sec-h { position: sticky; top: 0; z-index: 2; margin-inline: calc(-1 * var(--gutter)); padding: 0.9rem var(--gutter); background: rgb(246 246 243 / 0.97); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   }
-
-  .work { list-style: none; display: grid; gap: 3rem; }
-  .case { display: grid; grid-template-columns: minmax(0, 26rem) 1fr; gap: 1.25rem 2rem; align-items: start; }
-  .case-img img { border: 1px solid var(--rule); border-radius: 6px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; width: 100%; background: #fff; }
-  .case-text { display: grid; gap: 0.6rem; }
-  .case-text h3 { font-size: 1.35rem; }
-  .case-text h3 a { color: var(--ink); text-decoration: none; }
-  .case-text h3 a:hover { text-decoration: underline; }
-  .meta { color: var(--graphite); font-size: 0.8rem; }
-  .case:not(:has(.case-img)) { grid-template-columns: 1fr; }
-  .case:not(:has(.case-img)) .case-text { max-width: 40rem; }
-  @media (max-width: 60em) { .case { grid-template-columns: 1fr; } }
-
-  .exp { display: grid; gap: 2.25rem; }
-  .job h3 { font-size: 1.2rem; }
-  .where { font-weight: 400; font-size: 0.95rem; }
-  .roles { list-style: none; margin-top: 0.5rem; display: grid; gap: 0.15rem; max-width: 38rem; }
-  .roles li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .points { margin-top: 0.8rem; padding-left: 1.1rem; display: grid; gap: 0.35rem; max-width: 44rem; }
-
-  .layer-note { margin-bottom: 1.5rem; max-width: 40rem; }
-  .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
-  .layer { padding: 1rem 1.25rem 1.25rem 0; border-bottom: 1px solid var(--rule); }
-  .layer h3 { font-size: 1rem; margin-bottom: 0.5rem; }
-  .layer ul { list-style: none; display: grid; gap: 0.2rem; color: var(--graphite); font-size: 0.97rem; }
-
-  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; }
-  .how h3 { margin-bottom: 0.4rem; }
-  .how p { color: var(--graphite); }
-
-  .contact { display: grid; gap: 1.25rem; }
-  .contact-lede { font-size: 1.15rem; }
+  @media (max-width: 40em) {
+    .xp-item { grid-template-columns: 1fr; gap: 0.35rem; }
+    .proj { grid-template-columns: 1fr; margin-inline: 0; padding: 0; }
+    .proj:hover { background: none; box-shadow: none; }
+    .proj-img { max-width: 26rem; }
+  }
 </style>

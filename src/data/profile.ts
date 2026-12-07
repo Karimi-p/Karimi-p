@@ -211,7 +211,8 @@ export const unusedShots = { dukaToday, nocIncident, nmsBooking, fundiBook, ispP
 export const experience = [
   {
     org: 'Karlion',
-    where: 'Kenya',
+    where: '',
+    tags: ['TypeScript', 'React', 'Python', 'PostgreSQL', 'Supabase', 'n8n'],
     roles: [{ title: 'Engineer, independent practice', period: '2026 – present' }],
     points: [
       'Build and run software for clients and my own products: Youngstar’s website, CRM, finance and lead engine; DukaFlow; Micro-NOC.',
@@ -221,6 +222,7 @@ export const experience = [
   {
     org: 'FRIC Technologies Ltd',
     where: 'Nanyuki',
+    tags: ['MikroTik', 'Splynx', 'PPPoE', 'VLANs', 'FTTH', 'Ubiquiti', 'OpenVPN'],
     roles: [
       { title: 'Network and NOC operator', period: 'May 2025 – 2026' },
       { title: 'IT liaison officer', period: 'Jan 2025 – May 2025' },
@@ -237,7 +239,8 @@ export const experience = [
   },
   {
     org: 'Tranquil Homestays',
-    where: 'Kenya',
+    where: '',
+    tags: [] as string[],
     roles: [{ title: 'Social media and CEO support', period: 'Jan 2023 – Dec 2024' }],
     points: ['Planned and wrote content, handled customer enquiries and kept follow-ups moving for the owner.'],
   },
