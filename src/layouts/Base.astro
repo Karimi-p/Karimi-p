@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import { me } from '../data/profile';
+interface Props { title: string; description: string; path?: string }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: me.name,
+  jobTitle: me.role,
+  email: `mailto:${me.email}`,
+  telephone: me.phoneE164,
+  address: { '@type': 'PostalAddress', addressCountry: 'KE' },
+  sameAs: [me.github, me.linkedin],
+  url: Astro.site?.href,
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="author" content={me.name} />
+    <meta name="theme-color" content="#f6f6f3" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top wrap">
+      <a class="name" href="/">{me.name}</a>
+      <nav aria-label="Main">
+        <a href="/#work">Work</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#skills">Skills</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="wrap foot">
+      <p class="muted">{me.name}, {me.location}</p>
+      <p class="muted"><a href={me.github} rel="noopener">GitHub</a>&nbsp;&nbsp; <a href={me.linkedin} rel="noopener">LinkedIn</a>&nbsp;&nbsp; <a href={`mailto:${me.email}`}>{me.email}</a></p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.25rem; }
+  .name { color: var(--ink); font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+  nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  nav a { color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { text-decoration: underline; }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding-block: 2rem 3rem; border-top: 1px solid var(--rule); font-size: 0.9rem; }
+</style>
