@@ -1,0 +1,164 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { me, work, experience, skills } from '../data/profile';
+import desk from '../assets/photos/founder-at-desk.jpg';
+---
+<Base
+  title={`${me.name}, ${me.role.toLowerCase()}`}
+  description="Network and systems engineer in Kenya. Two years running ISP networks for 1,000+ subscribers with MikroTik and Splynx, and the software I build on top: CRMs, monitoring and automation."
+>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">{me.line}</h1>
+      <p class="lede">
+        I'm {me.name}, a {me.role.toLowerCase()} in Kenya. I spent two years in the field and on the NOC desk of an ISP with
+        more than 1,000 subscribers. Now I build and run the systems businesses depend on: monitoring, CRMs, finance and the
+        automation around them.
+      </p>
+      <p class="open">Open to full-time roles in network, systems or software engineering.</p>
+      <div class="btn-row">
+        <a class="btn" href={`mailto:${me.email}?subject=Role%20for%20Peter%20Karimi%20Waithaka`}>Email me</a>
+        <a class="btn btn--line" href={me.whatsapp} rel="noopener">WhatsApp</a>
+        <a class="btn btn--line" href={me.github} rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <Image src={desk} alt={`${me.name} at his desk, working on a laptop`} widths={[360, 560, 760]} sizes="(min-width: 60em) 24rem, 90vw" loading="eager" fetchpriority="high" />
+    </figure>
+    <dl class="spec">
+      <div><dt>Role</dt><dd>{me.role}</dd></div>
+      <div><dt>Networks</dt><dd>MikroTik, PPPoE, VLANs, FTTH, Splynx</dd></div>
+      <div><dt>Software</dt><dd>TypeScript, Python, PostgreSQL</dd></div>
+      <div><dt>Based in</dt><dd>{me.location}</dd></div>
+      <div><dt>Languages</dt><dd>English, Kiswahili</dd></div>
+    </dl>
+  </section>
+
+  <section id="work" class="row wrap" aria-labelledby="work-h">
+    <h2 id="work-h">Selected work</h2>
+    <ol class="work">
+      {work.map((w) => (
+        <li class="case">
+          {w.shots[0] && (
+            <a class="case-img" href={`/work/${w.slug}/`} tabindex="-1" aria-hidden="true">
+              <Image src={w.shots[0].image} alt="" widths={[480, 760, 1100]} sizes="(min-width: 60em) 26rem, 90vw" />
+            </a>
+          )}
+          <div class="case-text">
+            <p class="meta mono">{w.kind}, {w.period}. {w.status}.</p>
+            <h3><a href={`/work/${w.slug}/`}>{w.name}</a></h3>
+            <p>{w.summary}</p>
+            <ul class="tags" aria-label="Technology">{w.stack.slice(0, 5).map((s) => <li>{s}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="experience" class="row wrap" aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience</h2>
+    <div class="exp">
+      {experience.map((e) => (
+        <article class="job">
+          <h3>{e.org} <span class="muted where">{e.where}</span></h3>
+          <ul class="roles">
+            {e.roles.map((r) => <li><span>{r.title}</span><span class="mono muted">{r.period}</span></li>)}
+          </ul>
+          <ul class="points">{e.points.map((p) => <li>{p}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="skills" class="row wrap" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills, by layer</h2>
+    <div>
+      <p class="muted layer-note">From the cable up. Each layer is something I've run in production or shipped to a client.</p>
+      <div class="layers">
+        {skills.map((s) => (
+          <div class="layer">
+            <h3>{s.layer}</h3>
+            <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="row wrap" aria-labelledby="how-h">
+    <h2 id="how-h">How I work</h2>
+    <div class="how">
+      <div><h3>Find the layer that's failing</h3><p>An outage can be a fibre splice, a radio link, a VLAN or a bad query. I trace it from the signal up instead of guessing.</p></div>
+      <div><h3>Write it down, then automate it</h3><p>The second time I do something by hand, it gets a runbook. The third time, it gets a script or a workflow.</p></div>
+      <div><h3>Leave a person in charge</h3><p>Automation drafts and checks; a person approves anything that reaches a customer or moves money.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="row wrap" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <div class="contact">
+      <p class="contact-lede">Hiring for a network, NOC, systems or software role? I usually reply the same day.</p>
+      <dl class="spec spec--contact">
+        <div><dt>Email</dt><dd><a href={`mailto:${me.email}`}>{me.email}</a></dd></div>
+        <div><dt>Phone</dt><dd><a href={`tel:${me.phoneE164}`}>{me.phone}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href={me.whatsapp} rel="noopener">{me.phone}</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href={me.linkedin} rel="noopener">karimi-waithaka</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href={me.github} rel="noopener">Karimi-p</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem 3.5rem; align-items: start;
+    padding-block: clamp(2.5rem, 1.5rem + 5vw, 5.5rem) clamp(3rem, 2rem + 4vw, 5rem);
+  }
+  .hero-copy { display: grid; gap: 1.25rem; justify-items: start; }
+  .hero h1 { max-width: 18ch; }
+  .lede { font-size: 1.15rem; max-width: 38em; color: var(--graphite); }
+  .open { font-weight: 550; }
+  .hero-photo { margin: 0; grid-row: span 2; }
+  .hero-photo img { border-radius: 6px; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+  .spec { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); max-width: 36rem; }
+  .spec div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+  .spec dt { font-family: var(--mono); font-size: 0.82rem; color: var(--graphite); padding-top: 0.15rem; }
+  .spec dd { margin: 0; }
+  @media (max-width: 60em) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-photo { grid-row: auto; max-width: 20rem; }
+  }
+
+  .work { list-style: none; display: grid; gap: 3rem; }
+  .case { display: grid; grid-template-columns: minmax(0, 26rem) 1fr; gap: 1.25rem 2rem; align-items: start; }
+  .case-img img { border: 1px solid var(--rule); border-radius: 6px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; width: 100%; background: #fff; }
+  .case-text { display: grid; gap: 0.6rem; }
+  .case-text h3 { font-size: 1.35rem; }
+  .case-text h3 a { color: var(--ink); text-decoration: none; }
+  .case-text h3 a:hover { text-decoration: underline; }
+  .meta { color: var(--graphite); font-size: 0.8rem; }
+  .case:not(:has(.case-img)) { grid-template-columns: 1fr; }
+  .case:not(:has(.case-img)) .case-text { max-width: 40rem; }
+  @media (max-width: 60em) { .case { grid-template-columns: 1fr; } }
+
+  .exp { display: grid; gap: 2.25rem; }
+  .job h3 { font-size: 1.2rem; }
+  .where { font-weight: 400; font-size: 0.95rem; }
+  .roles { list-style: none; margin-top: 0.5rem; display: grid; gap: 0.15rem; max-width: 38rem; }
+  .roles li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .points { margin-top: 0.8rem; padding-left: 1.1rem; display: grid; gap: 0.35rem; max-width: 44rem; }
+
+  .layer-note { margin-bottom: 1.5rem; max-width: 40rem; }
+  .layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+  .layer { padding: 1rem 1.25rem 1.25rem 0; border-bottom: 1px solid var(--rule); }
+  .layer h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+  .layer ul { list-style: none; display: grid; gap: 0.2rem; color: var(--graphite); font-size: 0.97rem; }
+
+  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; }
+  .how h3 { margin-bottom: 0.4rem; }
+  .how p { color: var(--graphite); }
+
+  .contact { display: grid; gap: 1.25rem; }
+  .contact-lede { font-size: 1.15rem; }
+</style>
