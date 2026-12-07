@@ -18,8 +18,8 @@ import fundiSw from '../assets/screens/fundi-home-sw.png';
 import ispPhoto from '../assets/photos/building-youngstar-close.jpg';
 
 export const me = {
-  name: 'Peter Karimi Waithaka',
-  short: 'Peter Karimi',
+  name: 'Karimi Waithaka',
+  short: 'Karimi Waithaka',
   role: 'Network and systems engineer',
   line: 'I keep networks running, and I build the software that runs on top of them.',
   location: 'Kenya',

@@ -1,4 +1,4 @@
-# Peter Karimi Waithaka
+# Karimi Waithaka
 
 Network and systems engineer in Kenya. I keep networks running, and I build the software that runs on top of them.
 
